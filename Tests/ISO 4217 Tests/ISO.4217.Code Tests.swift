@@ -3,8 +3,15 @@ import Testing
 
 @testable import ISO_4217
 
-@Suite
-struct ISO_4217_Code_Tests {
+enum `ISO.4217.Code Tests` {}
+
+extension `ISO.4217.Code Tests` {
+    @Suite struct Test {
+        @Suite struct Unit {}
+    }
+}
+
+extension `ISO.4217.Code Tests`.Test.Unit {
     @Test
     func `Stores uppercase`() throws {
         #expect(try ISO.`4217`.Code("eur").value == "EUR")
