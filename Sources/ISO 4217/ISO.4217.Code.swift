@@ -1,6 +1,5 @@
 extension ISO.`4217` {
-    /// A three-letter currency code, stored uppercase. Withdrawn codes stay valid, so old records stay readable.
-    public struct Code: Sendable, Equatable, Hashable {
+    @frozen public struct Code: Sendable, Equatable, Hashable {
         public let value: String
 
         public init(_ value: some StringProtocol) throws(Error) {
@@ -25,7 +24,6 @@ extension ISO.`4217` {
 }
 
 extension ISO.`4217`.Code {
-    /// What list one publishes for this code; nil for a code it doesn't hold, such as a withdrawn one.
     public var entry: Entry? { Self.table[self] }
 }
 
