@@ -13,8 +13,9 @@ extension `ISO.4217.Code Tests` {
 
 extension `ISO.4217.Code Tests`.Test.Unit {
     @Test
-    func `Stores uppercase`() throws {
+    func `Reads any case and stores and prints uppercase`() throws {
         #expect(try ISO.`4217`.Code("eur").value == "EUR")
+        #expect(try ISO.`4217`.Code("eur").description == "EUR")
         #expect(try ISO.`4217`.Code("EuR") == .eur)
     }
 
