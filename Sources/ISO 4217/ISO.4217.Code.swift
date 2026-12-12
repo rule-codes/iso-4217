@@ -3,18 +3,17 @@ extension ISO.`4217` {
         public let value: String
 
         public init(_ value: some StringProtocol) throws(Error) {
-            let utf8 = Array(value.utf8)
+            let utf8 = value.utf8
             guard utf8.count == 3 else { throw Error.invalidLength(String(value)) }
-            var uppercased: [UInt8] = []
-            uppercased.reserveCapacity(3)
+            var uppercased = ""
             for byte in utf8 {
                 switch byte {
-                case UInt8(ascii: "A")...UInt8(ascii: "Z"): uppercased.append(byte)
-                case UInt8(ascii: "a")...UInt8(ascii: "z"): uppercased.append(byte - 32)
+                case UInt8(ascii: "A")...UInt8(ascii: "Z"): uppercased.unicodeScalars.append(Unicode.Scalar(byte))
+                case UInt8(ascii: "a")...UInt8(ascii: "z"): uppercased.unicodeScalars.append(Unicode.Scalar(byte - 32))
                 default: throw Error.invalidCharacters(String(value))
                 }
             }
-            self.value = String(decoding: uppercased, as: UTF8.self)
+            self.value = uppercased
         }
 
         internal init(unchecked value: String) {
