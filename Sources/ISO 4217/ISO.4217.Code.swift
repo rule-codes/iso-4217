@@ -30,14 +30,16 @@ extension ISO.`4217`.Code: CustomStringConvertible {
     public var description: String { value }
 }
 
-extension ISO.`4217`.Code: Codable {
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.singleValueContainer()
-        try container.encode(value)
-    }
+#if !hasFeature(Embedded)
+    extension ISO.`4217`.Code: Codable {
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.singleValueContainer()
+            try container.encode(value)
+        }
 
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        try self.init(try container.decode(String.self))
+        public init(from decoder: any Decoder) throws {
+            let container = try decoder.singleValueContainer()
+            try self.init(try container.decode(String.self))
+        }
     }
-}
+#endif
