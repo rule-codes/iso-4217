@@ -1,5 +1,5 @@
 extension ISO.`4217`.Code {
-    @frozen public struct Entry: Sendable, Equatable, Hashable {
+    @frozen public struct Entry: Equatable, Hashable {
         public let numeric: String
         public let minorUnits: Int?
         public let name: String
