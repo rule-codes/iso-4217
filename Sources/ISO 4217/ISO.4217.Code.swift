@@ -1,5 +1,5 @@
 extension ISO.`4217` {
-    @frozen public struct Code: Equatable, Hashable {
+    @frozen public struct Code: Equatable, Hashable, Sendable {
         public let value: String
 
         public init(_ value: some StringProtocol) throws(Error) {
