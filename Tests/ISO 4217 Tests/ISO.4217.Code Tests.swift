@@ -20,6 +20,20 @@ extension `ISO.4217.Code Tests`.Test.Unit {
     }
 
     @Test
+    func `Every lowercase letter is read as its uppercase letter`() throws {
+        for (lower, upper) in zip("abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+            #expect(try ISO.`4217`.Code("\(lower)\(lower)\(lower)").value == "\(upper)\(upper)\(upper)")
+            #expect(try ISO.`4217`.Code("\(upper)\(upper)\(upper)").value == "\(upper)\(upper)\(upper)")
+        }
+    }
+
+    @Test(arguments: ["@", "[", "`", "{"])
+    func `Refuses the characters beside the letters`(character: String) {
+        let text = "EU\(character)"
+        #expect(throws: ISO.`4217`.Code.Error.invalidCharacters(text)) { try ISO.`4217`.Code(text) }
+    }
+
+    @Test
     func `Refuses a wrong length`() {
         #expect(throws: ISO.`4217`.Code.Error.invalidLength("EU")) { try ISO.`4217`.Code("EU") }
         #expect(throws: ISO.`4217`.Code.Error.invalidLength("EURO")) { try ISO.`4217`.Code("EURO") }

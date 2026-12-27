@@ -9,7 +9,7 @@ extension ISO.`4217` {
             for byte in utf8 {
                 switch byte {
                 case UInt8(ascii: "A")...UInt8(ascii: "Z"): uppercased.unicodeScalars.append(Unicode.Scalar(byte))
-                case UInt8(ascii: "a")...UInt8(ascii: "z"): uppercased.unicodeScalars.append(Unicode.Scalar(byte - 32))
+                case UInt8(ascii: "a")...UInt8(ascii: "z"): uppercased.unicodeScalars.append(Unicode.Scalar(byte & 0xDF))
                 default: throw Error.invalidCharacters(String(value))
                 }
             }
