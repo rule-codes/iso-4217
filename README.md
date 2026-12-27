@@ -1,5 +1,7 @@
 # iso-4217
 
+An independent implementation of ISO 4217. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you need to validate, store or look up ISO 4217 currency codes.
 
 Class: standard.
