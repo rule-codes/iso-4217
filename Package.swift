@@ -14,20 +14,26 @@ let package = Package(
     products: [
         .library(name: "ISO 4217", targets: ["ISO 4217"])
     ],
+    traits: [
+        .trait(name: "Coder", description: "The codes as coder's Textual, which states their text for every format")
+    ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/iso-publications", branch: "main")
+        .package(url: "https://github.com/rule-codes/coder", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-publications", branch: "main"),
     ],
     targets: [
         .target(
             name: "ISO 4217",
             dependencies: [
-                .product(name: "ISO", package: "iso-publications")
+                .product(name: "ISO", package: "iso-publications"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
             ]
         ),
         .testTarget(
             name: "ISO 4217 Tests",
             dependencies: [
-                .target(name: "ISO 4217")
+                .target(name: "ISO 4217"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
             ]
         ),
     ],
